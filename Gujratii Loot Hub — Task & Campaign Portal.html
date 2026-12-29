@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gujratii Loot Hub — Task & Campaign Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass-nav border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="brandTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate leading-tight">Gujratii Loot Hub</h1>
+          <p class="text-[11px] text-slate-500 truncate">Task · Campaign · Instant UPI</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button data-tab="offers" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="gift" class="w-3.5 h-3.5"></i> ऑफ़र्स
+        </button>
+        <button data-tab="wallet" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i> वॉलेट
+        </button>
+        <button data-tab="refer" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> रेफ़र
+        </button>
+        <button data-tab="admin" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> एडमिन
+        </button>
+      </nav>
+
+      <!-- Live Wallet Pill -->
+      <button id="headerWalletBtn" class="shrink-0 flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-bold transition">
+        <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
+        <span id="headerBalance">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl w-full mx-auto px-4 pt-5 flex-1">
+
+    <!-- OFFERS TAB -->
+    <section id="tab-offers" class="tab-panel animate-fade space-y-5">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1.5 max-w-xl">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Hybrid Mode: Auto Postback + Proof Verify
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">टास्क पूरा करो, सीधा UPI कैश कमाओ</h2>
+            <p class="text-xs sm:text-sm text-slate-300">लिंक ओपन करो, स्टेप्स फॉलो करो और कमाई तुरंत वॉलेट या UPI में पाओ।</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 shrink-0 sm:w-52">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-slate-300">एक्टिव ऑफ़र्स</div>
+              <div id="statActiveOffers" class="text-xl font-extrabold text-emerald-300 mt-0.5">0</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-slate-300">कुल संभावित</div>
+              <div id="statMaxPayout" class="text-xl font-extrabold text-white mt-0.5">₹0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Category Filter -->
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="relative sm:w-60 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="offerSearch" type="text" placeholder="ऑफ़र खोजें..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Sample data note -->
+      <div class="flex items-start gap-2.5 bg-amber-50 border border-amber-200/80 text-amber-900 rounded-xl px-3.5 py-2.5 text-xs">
+        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
+        <span>ये सैंपल कैंपेन डेमो के लिए हैं। अपने असली अफ़िलिएट लिंक जोड़ने, हटाने या एडिट करने के लिए <strong>एडमिन</strong> टैब खोलें।</span>
+      </div>
+
+      <!-- Offers Grid -->
+      <div id="offersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- WALLET TAB -->
+    <section id="tab-wallet" class="tab-panel hidden animate-fade space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-5 shadow-sm">
+          <div class="text-xs text-emerald-100 font-medium">उपलब्ध बैलेंस</div>
+          <div class="text-3xl font-extrabold mt-1">₹<span id="walletAvailable">0</span></div>
+          <div class="text-[11px] text-emerald-100/90 mt-2">मिनिमम विड्रॉल: ₹50</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <div class="text-xs text-slate-500 font-medium">पेंडिंग वेरिफिकेशन</div>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">₹<span id="walletPending">0</span></div>
+          <div class="text-[11px] text-slate-400 mt-2">एडमिन अप्रूवल / पोस्टबैक के बाद ऐड होगा</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <div class="text-xs text-slate-500 font-medium">कुल विड्रॉल (Paid)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">₹<span id="walletWithdrawn">0</span></div>
+          <div class="text-[11px] text-slate-400 mt-2">सीधा आपके UPI ID पर</div>
+        </div>
+      </div>
+
+      <!-- UPI Withdraw Form -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">UPI विड्रॉल रिक्वेस्ट</h3>
+            <p class="text-xs text-slate-500">बैलेंस ₹50 या उससे ज़्यादा होने पर रिक्वेस्ट लगाएँ।</p>
+          </div>
+          <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">0% फ़ीस</span>
+        </div>
+        <form id="withdrawForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">राशि (₹)</label>
+            <input id="wdAmount" type="number" min="50" step="1" placeholder="उदा. 100" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">आपका UPI ID</label>
+            <input id="wdUpi" type="text" placeholder="name@ybl या mobile@paytm" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-bold rounded-xl transition flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i> रिक्वेस्ट भेजें
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- History -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-bold text-slate-900">ट्रांज़ैक्शन और टास्क हिस्ट्री</h3>
+        <div id="walletHistoryList" class="divide-y divide-slate-100">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- REFER TAB -->
+    <section id="tab-refer" class="tab-panel hidden animate-fade space-y-5">
+      <div class="bg-gradient-to-br from-indigo-600 to-teal-600 text-white rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">Refer & Earn</span>
+            <h2 class="text-2xl font-extrabold mt-2">दोस्त को शेयर करो, हर टास्क पर ₹<span id="refBonusText">10</span> पाओ</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-1">जब आपका दोस्त आपके लिंक से जुड़कर अपना पहला टास्क अप्रूव करवाता है, बोनस तुरंत आपके वॉलेट में जुड़ जाता है।</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="refLinkInput" type="text" readonly class="flex-1 bg-white/15 border border-white/25 text-white placeholder-white/70 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono focus:outline-none" />
+          <button id="copyRefBtn" class="px-4 py-2.5 bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="copy" class="w-4 h-4"></i> लिंक कॉपी करें
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-500">रेफ़रल कोड</div>
+          <div id="refCodeDisplay" class="text-lg font-extrabold font-mono text-slate-900 mt-1">KARAN101</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-500">जुड़े हुए दोस्त</div>
+          <div id="refCountDisplay" class="text-lg font-extrabold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 col-span-2 sm:col-span-1">
+          <div class="text-[11px] text-slate-500">रेफ़र कमाई</div>
+          <div class="text-lg font-extrabold text-emerald-600 mt-1">₹<span id="refEarnedDisplay">0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">WhatsApp / Telegram शेयर मैसेज</h3>
+        <div id="shareTemplateBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
+        <button id="copyShareMsgBtn" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition">
+          <i data-lucide="message-square-share" class="w-3.5 h-3.5"></i> शेयर मैसेज कॉपी करें
+        </button>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="tab-admin" class="tab-panel hidden animate-fade space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">एडमिन कंट्रोल पैनल</h2>
+          <p class="text-xs text-slate-500">मोबाइल से नए लिंक जोड़ें, प्रूफ़ अप्रूव करें और Telegram अलर्ट सेट करें।</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="exportJsonBtn" class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON Export
+          </button>
+          <button id="resetDemoBtn" class="px-3 py-1.5 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Subtabs -->
+      <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar">
+        <button data-admintab="campaigns" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">कैंपैन मैनेज करें</button>
+        <button data-admintab="approvals" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+          अप्रूवल <span id="pendingBadge" class="ml-1 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button data-admintab="telegram" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">Telegram & ₹0 सेटअप</button>
+      </div>
+
+      <!-- Subtab: Campaigns -->
+      <div id="admin-campaigns" class="admin-panel space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900">नया कैंपेन / टास्क जोड़ें</h3>
+          <form id="addOfferForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ऑफ़र का नाम *</label>
+              <input id="ofTitle" type="text" required placeholder="उदा. Navi App — ₹10 Gold Loot" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ट्रैकिंग लिंक / URL *</label>
+              <input id="ofUrl" type="url" required placeholder="https://example.com/offer?clickid={clickid}" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">यूज़र पेआउट (₹) *</label>
+              <input id="ofPayout" type="number" min="1" required placeholder="50" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">कैटेगरी</label>
+              <select id="ofCategory" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+                <option value="App Install">App Install</option>
+                <option value="Demat / Bank">Demat / Bank</option>
+                <option value="Instant Loot">Instant Loot</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">वेरिफिकेशन मोड</label>
+              <select id="ofMode" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+                <option value="auto">Auto Postback (clickid)</option>
+                <option value="manual">Manual Proof (UPI + Screenshot)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">अनुमानित समय</label>
+              <input id="ofTime" type="text" placeholder="2 मिनट" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">स्टेप्स (हर लाइन में 1 स्टेप)</label>
+              <textarea id="ofSteps" rows="3" placeholder="लिंक ओपन करके ऐप इंस्टॉल करें&#10;मोबाइल नंबर से रजिस्टर करें&#10;1 मिनट ओपन रखें" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> कैंपेन पब्लिश करें
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">सभी कैंपेन</h3>
+          <div id="adminOffersList" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Subtab: Approvals -->
+      <div id="admin-approvals" class="admin-panel hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">पेंडिंग टास्क प्रूफ़ और UPI विड्रॉल</h3>
+          <div id="adminApprovalsList" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Subtab: Telegram & Free Setup -->
+      <div id="admin-telegram" class="admin-panel hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Telegram Bot Alert सेटिंग</h3>
+              <p class="text-xs text-slate-500">यहाँ टोकन/चैट ID केवल लोकल प्रीव्यू के लिए सेव होगा। लाइव में इसे Cloudflare Worker या Vercel Serverless में रखें।</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ब्रांड का नाम</label>
+              <input id="setBrand" type="text" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">रेफ़रल बोनस (₹)</label>
+              <input id="setRefBonus" type="number" min="0" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Telegram Bot Token (Placeholder)</label>
+              <input id="setBotToken" type="text" placeholder="123456:ABC-DEF..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Telegram Chat ID</label>
+              <input id="setChatId" type="text" placeholder="-1001234567890" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-mono" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="saveSettingsBtn" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">सेटिंग सेव करें</button>
+            <button id="testTgBtn" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram अलर्ट प्रीव्यू देखें
+            </button>
+          </div>
+          <div id="tgPreviewBox" class="bg-slate-950 text-slate-100 rounded-xl p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap border border-slate-800"></div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">₹0 फ्री लाइव करने का रोडमैप (GitHub + Vercel + Firebase)</h3>
+          <ol class="text-xs text-slate-700 space-y-2 list-decimal list-inside leading-relaxed">
+            <li><strong>GitHub Repo:</strong> मोबाइल से GitHub पर एक नया रिपॉज़िटरी बनाएँ और यह <code>index.html</code> फ़ाइल अपलोड करें।</li>
+            <li><strong>Vercel / GitHub Pages:</strong> रिपो को कनेक्ट करते ही आपको फ्री <code>https://yourname.vercel.app</code> लिंक मिल जाएगा।</li>
+            <li><strong>Firebase (Free Spark Plan):</strong> Firestore में <code>offers</code>, <code>users</code>, <code>submissions</code> और <code>withdrawals</code> कलेक्शन बनाएँ ताकि सभी यूज़र्स को लाइव डेटा दिखे।</li>
+            <li><strong>S2S Postback URL:</strong> Cloudflare Worker (फ्री) पर एक छोटा एंडपॉइंट बनाएँ: <code>/postback?clickid={clickid}&payout={payout}</code> — यह स्वतः Firestore वॉलेट में पैसे ऐड करके आपके Telegram बॉट पर अलर्ट भेज देगा।</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-nav border-t border-slate-200 px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-tab="offers" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <i data-lucide="gift" class="w-4 h-4 mb-0.5"></i> ऑफ़र्स
+      </button>
+      <button data-tab="wallet" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i> वॉलेट
+      </button>
+      <button data-tab="refer" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <i data-lucide="users" class="w-4 h-4 mb-0.5"></i> रेफ़र
+      </button>
+      <button data-tab="admin" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <i data-lucide="shield-check" class="w-4 h-4 mb-0.5"></i> एडमिन
+      </button>
+    </div>
+  </nav>
+
+  <!-- Task Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+        <div>
+          <span id="modalModeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+          <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+          <div>
+            <div class="text-[11px] text-emerald-700 font-medium">आपका पेआउट</div>
+            <div id="modalPayout" class="text-2xl font-extrabold text-emerald-800"></div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-500">अनुमानित समय</div>
+            <div id="modalTime" class="text-xs font-bold text-slate-700"></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-slate-700 mb-2">कैसे पूरा करें:</h4>
+          <ol id="modalSteps" class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside bg-slate-50 rounded-xl p-3.5 border border-slate-200/70"></ol>
+        </div>
+
+        <!-- Generated ClickID / Tracking URL -->
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Generated Click ID</span>
+            <button id="copyClickIdBtn" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i> कॉपी
+            </button>
+          </div>
+          <div id="modalClickId" class="font-mono text-xs text-emerald-300 break-all"></div>
+          <a id="modalOfferLink" target="_blank" rel="noopener noreferrer" class="mt-2 w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-lg flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-4 h-4"></i> ऑफ़र लिंक खोलें
+          </a>
+        </div>
+
+        <!-- Auto Postback Test Section -->
+        <div id="modalAutoBox" class="hidden bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-indigo-600"></i> Auto S2S Postback (डेमो टेस्ट)
+          </div>
+          <p class="text-[11px] text-indigo-800/90">असली नेटवर्क पोस्टबैक कॉल आने पर पैसे अपने आप वॉलेट में जुड़ते हैं। टेस्ट करने के लिए नीचे क्लिक करें:</p>
+          <button id="simulatePostbackBtn" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition">
+            Simulate Postback (Auto Credit करें)
+          </button>
+        </div>
+
+        <!-- Manual Proof Form -->
+        <form id="proofForm" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+          <div class="text-xs font-bold text-slate-900">प्रूफ़ सबमिट करें (Manual Verify)</div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">आपका UPI ID *</label>
+            <input id="proofUpi" type="text" required placeholder="name@ybl या number@paytm" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">रजिस्टर्ड मोबाइल / स्क्रीनशॉट नोट *</label>
+            <input id="proofNote" type="text" required placeholder="उदा. 9876XXXXXX से साइनअप किया" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition">
+            सबमिट करें (एडमिन वेरिफ़िकेशन के लिए)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-900 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg flex items-center gap-2 whitespace-nowrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'gl_task_hub_state_v1';
+
+    const DEFAULT_STATE = {
+      settings: {
+        brand: 'Gujratii Loot Hub',
+        refBonus: 10,
+        botToken: '',
+        chatId: '-100XXXXXXXXXX',
+        refCode: 'KARAN101',
+        refCount: 2,
+        refEarned: 20
+      },
+      wallet: {
+        balance: 45,
+        withdrawn: 100
+      },
+      offers: [
+        {
+          id: 'of-1',
+          title: 'Sample Finance App — Zero Balance A/C',
+          url: 'https://example.com/campaign/bank?sub_id={clickid}',
+          payout: 120,
+          category: 'Demat / Bank',
+          mode: 'auto',
+          time: '5 मिनट',
+          active: true,
+          steps: [
+            'लिंक ओपन करके ऐप इंस्टॉल करें',
+            'मोबाइल नंबर और OTP से रजिस्ट्रेशन पूरा करें',
+            'e-KYC प्रोसेस कम्प्लीट करें, पोस्टबैक से कैशबैक ऑटो ऐड होगा'
+          ]
+        },
+        {
+          id: 'of-2',
+          title: 'Sample Cashback App — Signup Loot',
+          url: 'https://example.com/campaign/cash?clickid={clickid}',
+          payout: 25,
+          category: 'Instant Loot',
+          mode: 'manual',
+          time: '2 मिनट',
+          active: true,
+          steps: [
+            'नीचे दिए लिंक से ऐप डाउनलोड करें',
+            'नए नंबर से साइनअप करके होमपेज पर 1 मिनट रुकें',
+            'नीचे अपना UPI ID और रजिस्टर्ड नंबर सबमिट करें'
+          ]
+        },
+        {
+          id: 'of-3',
+          title: 'Sample Reward App — First Task',
+          url: 'https://example.com/campaign/reward?aff_click_id={clickid}',
+          payout: 40,
+          category: 'App Install',
+          mode: 'auto',
+          time: '3 मिनट',
+          active: true,
+          steps: [
+            'लिंक से ऐप इंस्टॉल करें और अकाउंट बनाएँ',
+            'ऐप के अंदर कोई भी 1 फ्री टास्क पूरा करें',
+            'ट्रैकिंग कन्फर्म होते ही ₹40 वॉलेट में जुड़ जाएँगे'
+          ]
+        }
+      ],
+      transactions: [
+        {
+          id: 'tx-100',
+          type: 'withdraw',
+          title: 'UPI Withdrawal (demo@ybl)',
+          amount: 100,
+          status: 'paid',
+          meta: 'demo@ybl',
+          date: 'आज'
+        },
+        {
+          id: 'tx-101',
+          type: 'referral',
+          title: 'Referral Bonus — 2 दोस्त',
+          amount: 20,
+          status: 'approved',
+          meta: 'KARAN101',
+          date: 'कल'
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          wallet: { ...DEFAULT_STATE.wallet, ...(parsed.wallet || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentTab = 'offers';
+    let currentAdminTab = 'campaigns';
+    let activeCategory = 'सभी';
+    let currentModalOffer = null;
+    let currentClickId = '';
+    let toastTimer = null;
+
+    function showToast(msg, icon = 'check-circle-2') {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-emerald-400"></i><span>${escapeHtml(msg)}</span>`;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, label = 'कॉपी हो गया!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('कॉपी नहीं हो सका', 'alert-circle');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPendingSum() {
+      return state.transactions
+        .filter(t => t.type !== 'withdraw' && t.status === 'pending')
+        .reduce((acc, t) => acc + Number(t.amount || 0), 0);
+    }
+
+    function getPendingCount() {
+      return state.transactions.filter(t => t.status === 'pending').length;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tab}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+          isActive ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+        }`;
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-semibold transition ${
+          isActive ? 'bg-emerald-50 text-emerald-700' : 'text-slate-500'
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function switchAdminTab(sub) {
+      currentAdminTab = sub;
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`admin-${sub}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+        const isActive = btn.dataset.admintab === sub;
+        btn.className = `admin-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+          isActive ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+        }`;
+      });
+    }
+
+    function formatTgAlert(title, lines) {
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      return `<b>🔔 ${title}</b>\n` +
+        `<blockquote>` +
+        lines.map(([k, v]) => `<b>${k}:</b> <code>${v}</code>`).join('\n') +
+        `\n<b>Time:</b> ${timeStr}` +
+        `</blockquote>`;
+    }
+
+    function renderHeaderAndStats() {
+      document.getElementById('brandTitle').textContent = state.settings.brand;
+      document.getElementById('headerBalance').textContent = state.wallet.balance;
+
+      const activeOffers = state.offers.filter(o => o.active);
+      document.getElementById('statActiveOffers').textContent = activeOffers.length;
+      const maxPay = activeOffers.reduce((s, o) => s + Number(o.payout || 0), 0);
+      document.getElementById('statMaxPayout').textContent = `₹${maxPay}`;
+      document.getElementById('pendingBadge').textContent = getPendingCount();
+    }
+
+    function renderCategories() {
+      const cats = ['सभी', 'App Install', 'Demat / Bank', 'Instant Loot'];
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = cats.map(cat => {
+        const isAct = activeCategory === cat;
+        return `<button data-cat="${escapeHtml(cat)}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+          isAct ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:border-emerald-300'
+        }">${escapeHtml(cat)}</button>`;
+      }).join('');
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderOffers();
+        });
+      });
+    }
+
+    function renderOffers() {
+      const q = (document.getElementById('offerSearch').value || '').trim().toLowerCase();
+      const grid = document.getElementById('offersGrid');
+      const filtered = state.offers.filter(o => {
+        if (!o.active) return false;
+        if (activeCategory !== 'सभी' && o.category !== activeCategory) return false;
+        if (q && !`${o.title} ${o.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">कोई एक्टिव ऑफ़र नहीं मिला। एडमिन पैनल से नया कैंपेन जोड़ें।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(o => {
+        const isAuto = o.mode === 'auto';
+        const badgeCls = isAuto
+          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+          : 'bg-amber-50 text-amber-700 border-amber-200';
+        const badgeTxt = isAuto ? '⚡ Auto Track' : '📸 Proof Verify';
+        return `
+          <article class="bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-4 flex flex-col justify-between gap-4 shadow-sm transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${badgeTxt}</span>
+                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(o.category)}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(o.title)}</h3>
+              <p class="text-[11px] text-slate-500 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${escapeHtml(o.time || '2-5 मिनट')} · ${o.steps.length} आसान स्टेप्स
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-slate-400 font-medium">कमाई</div>
+                <div class="text-xl font-extrabold text-emerald-600 leading-none">₹${Number(o.payout)}</div>
+              </div>
+              <button data-open-offer="${escapeHtml(o.id)}" class="open-offer-btn px-4 py-2 bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition flex items-center gap-1">
+                Task Start करें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.open-offer-btn').forEach(btn => {
+        btn.addEventListener('click', () => openOfferModal(btn.dataset.openOffer));
+      });
+    }
+
+    function openOfferModal(id) {
+      const offer = state.offers.find(o => o.id === id);
+      if (!offer) return;
+      currentModalOffer = offer;
+      currentClickId = `GL-${Math.floor(1000 + Math.random() * 9000)}-${Date.now().toString().slice(-4)}`;
+
+      const isAuto = offer.mode === 'auto';
+      const badge = document.getElementById('modalModeBadge');
+      badge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+        isAuto ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-amber-50 text-amber-700 border-amber-200'
+      }`;
+      badge.textContent = isAuto ? '⚡ Auto Postback (S2S)' : '📸 Manual Proof Verify';
+
+      document.getElementById('modalTitle').textContent = offer.title;
+      document.getElementById('modalPayout').textContent = `₹${offer.payout}`;
+      document.getElementById('modalTime').textContent = offer.time || '2-5 मिनट';
+      document.getElementById('modalSteps').innerHTML = offer.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      document.getElementById('modalClickId').textContent = currentClickId;
+
+      const finalUrl = offer.url.includes('{clickid}')
+        ? offer.url.replaceAll('{clickid}', encodeURIComponent(currentClickId))
+        : `${offer.url}${offer.url.includes('?') ? '&' : '?'}clickid=${encodeURIComponent(currentClickId)}`;
+      document.getElementById('modalOfferLink').href = finalUrl;
+
+      document.getElementById('modalAutoBox').classList.toggle('hidden', !isAuto);
+      document.getElementById('taskModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons({ nodes: [document.getElementById('taskModal')] });
+    }
+
+    function closeModal() {
+      document.getElementById('taskModal').classList.add('hidden');
+      currentModalOffer = null;
+    }
+
+    function renderWallet() {
+      document.getElementById('walletAvailable').textContent = state.wallet.balance;
+      document.getElementById('walletPending').textContent = getPendingSum();
+      document.getElementById('walletWithdrawn').textContent = state.wallet.withdrawn;
+
+      const list = document.getElementById('walletHistoryList');
+      if (!state.transactions.length) {
+        list.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">अभी कोई ट्रांज़ैक्शन नहीं है।</div>`;
+        return;
+      }
+
+      const statusMap = {
+        pending: ['bg-amber-50 text-amber-700 border-amber-200', 'Pending'],
+        approved: ['bg-emerald-50 text-emerald-700 border-emerald-200', 'Approved'],
+        paid: ['bg-sky-50 text-sky-700 border-sky-200', 'Paid'],
+        rejected: ['bg-rose-50 text-rose-700 border-rose-200', 'Rejected']
+      };
+
+      list.innerHTML = state.transactions.map(t => {
+        const [cls, lbl] = statusMap[t.status] || statusMap.pending;
+        const sign = t.type === 'withdraw' ? '-' : '+';
+        const amtCls = t.type === 'withdraw' ? 'text-rose-600' : 'text-emerald-600';
+        return `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(t.title)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(t.meta || '')} · ${escapeHtml(t.date || '')}</div>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end gap-1">
+              <span class="text-xs font-extrabold ${amtCls}">${sign}₹${Number(t.amount)}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${cls}">${lbl}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRefer() {
+      const refLink = `https://your-site.vercel.app/?ref=${state.settings.refCode}`;
+      document.getElementById('refBonusText').textContent = state.settings.refBonus;
+      document.getElementById('refLinkInput').value = refLink;
+      document.getElementById('refCodeDisplay').textContent = state.settings.refCode;
+      document.getElementById('refCountDisplay').textContent = state.settings.refCount;
+      document.getElementById('refEarnedDisplay').textContent = state.settings.refEarned;
+
+      const msg = `🔥 फ्री में UPI कैश कमाने का नया पोर्टल (${state.settings.brand})!\n\n✅ आसान ऐप इंस्टॉल और ऑफ़र टास्क\n✅ हर रेफ़र पर ₹${state.settings.refBonus} बोनस\n✅ सीधा UPI विड्रॉल\n\nअभी जॉइन करो:\n${refLink}`;
+      document.getElementById('shareTemplateBox').textContent = msg;
+    }
+
+    function renderAdmin() {
+      // Offers list
+      const adminOffers = document.getElementById('adminOffersList');
+      if (!state.offers.length) {
+        adminOffers.innerHTML = `<div class="py-5 text-center text-xs text-slate-400">कोई कैंपेन नहीं है।</div>`;
+      } else {
+        adminOffers.innerHTML = state.offers.map(o => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${o.active ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
+                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(o.title)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate mt-0.5">₹${Number(o.payout)} · ${o.mode === 'auto' ? 'Auto Postback' : 'Manual Proof'} · ${escapeHtml(o.category)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-toggle-offer="${escapeHtml(o.id)}" class="toggle-offer-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg border ${o.active ? 'border-slate-200 text-slate-700 hover:bg-slate-50' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}">
+                ${o.active ? 'Pause' : 'Live करें'}
+              </button>
+              <button data-del-offer="${escapeHtml(o.id)}" class="del-offer-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+                हटाएँ
+              </button>
+            </div>
+          </div>`).join('');
+
+        adminOffers.querySelectorAll('.toggle-offer-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.offers.find(x => x.id === btn.dataset.toggleOffer);
+            if (target) {
+              target.active = !target.active;
+              saveState();
+              renderAll();
+              showToast(target.active ? 'कैंपैन लाइव हो गया' : 'कैंपैन पॉज़ हो गया');
+            }
+          });
+        });
+
+        adminOffers.querySelectorAll('.del-offer-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.offers = state.offers.filter(x => x.id !== btn.dataset.delOffer);
+            saveState();
+            renderAll();
+            showToast('कैंपैन हटा दिया गया', 'trash-2');
+          });
+        });
+      }
+
+      // Approvals
+      const approvals = document.getElementById('adminApprovalsList');
+      const pendings = state.transactions.filter(t => t.status === 'pending');
+      if (!pendings.length) {
+        approvals.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">कोई पेंडिंग रिक्वेस्ट नहीं है। ऑफ़र से प्रूफ़ सबमिट करें या UPI विड्रॉल लगाकर टेस्ट करें।</div>`;
+      } else {
+        approvals.innerHTML = pendings.map(t => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900">${escapeHtml(t.title)} — ₹${Number(t.amount)}</div>
+              <div class="text-[11px] text-slate-500">${t.type === 'withdraw' ? 'UPI Payout Request' : 'Task Proof Submission'} · ${escapeHtml(t.meta || '')}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-approve="${escapeHtml(t.id)}" class="approve-btn px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg">Approve</button>
+              <button data-reject="${escapeHtml(t.id)}" class="reject-btn px-3 py-1 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[11px] font-bold rounded-lg">Reject</button>
+            </div>
+          </div>`).join('');
+
+        approvals.querySelectorAll('.approve-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleApproval(btn.dataset.approve, true));
+        });
+        approvals.querySelectorAll('.reject-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleApproval(btn.dataset.reject, false));
+        });
+      }
+
+      // Settings inputs
+      document.getElementById('setBrand').value = state.settings.brand;
+      document.getElementById('setRefBonus').value = state.settings.refBonus;
+      document.getElementById('setBotToken').value = state.settings.botToken || '';
+      document.getElementById('setChatId').value = state.settings.chatId || '';
+
+      if (!document.getElementById('tgPreviewBox').textContent.trim()) {
+        document.getElementById('tgPreviewBox').textContent = formatTgAlert('New Conversion (Auto S2S)', [
+          ['Brand', state.settings.brand],
+          ['Campaign', 'Sample Finance App'],
+          ['Click ID', 'GL-4920-8103'],
+          ['Payout', '₹120']
+        ]);
+      }
+    }
+
+    function handleApproval(txId, approved) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx || tx.status !== 'pending') return;
+
+      if (approved) {
+        if (tx.type === 'withdraw') {
+          tx.status = 'paid';
+          state.wallet.withdrawn += Number(tx.amount);
+          document.getElementById('tgPreviewBox').textContent = formatTgAlert('UPI Withdrawal Paid', [
+            ['UPI ID', tx.meta],
+            ['Amount', `₹${tx.amount}`],
+            ['Status', 'PAID']
+          ]);
+        } else {
+          tx.status = 'approved';
+          state.wallet.balance += Number(tx.amount);
+          document.getElementById('tgPreviewBox').textContent = formatTgAlert('Task Proof Approved', [
+            ['Task', tx.title],
+            ['Credit', `₹${tx.amount}`],
+            ['Ref/Info', tx.meta]
+          ]);
+        }
+        showToast('अप्रूव हो गया व बैलेंस अपडेट!');
+      } else {
+        tx.status = 'rejected';
+        if (tx.type === 'withdraw') {
+          state.wallet.balance += Number(tx.amount);
+        }
+        showToast('रिक्वेस्ट रिजेक्ट की गई', 'x-circle');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeaderAndStats();
+      renderCategories();
+      renderOffers();
+      renderWallet();
+      renderRefer();
+      renderAdmin();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('headerWalletBtn').addEventListener('click', () => switchTab('wallet'));
+    document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchAdminTab(btn.dataset.admintab));
+    });
+    document.getElementById('offerSearch').addEventListener('input', renderOffers);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('taskModal').addEventListener('click', e => {
+      if (e.target.id === 'taskModal') closeModal();
+    });
+
+    document.getElementById('copyClickIdBtn').addEventListener('click', () => copyText(currentClickId, 'Click ID कॉपी हो गया!'));
+    document.getElementById('copyRefBtn').addEventListener('click', () => copyText(document.getElementById('refLinkInput').value, 'रेफ़रल लिंक कॉपी हो गया!'));
+    document.getElementById('copyShareMsgBtn').addEventListener('click', () => copyText(document.getElementById('shareTemplateBox').textContent, 'शेयर मैसेज कॉपी हो गया!'));
+
+    document.getElementById('simulatePostbackBtn').addEventListener('click', () => {
+      if (!currentModalOffer) return;
+      const amt = Number(currentModalOffer.payout);
+      state.wallet.balance += amt;
+      state.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        type: 'task',
+        title: `${currentModalOffer.title} (Auto S2S)`,
+        amount: amt,
+        status: 'approved',
+        meta: currentClickId,
+        date: 'अभी'
+      });
+      document.getElementById('tgPreviewBox').textContent = formatTgAlert('Auto S2S Postback Received', [
+        ['Campaign', currentModalOffer.title],
+        ['Click ID', currentClickId],
+        ['Credited', `₹${amt}`]
+      ]);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(`ऑटो पोस्टबैक सफल! +₹${amt} वॉलेट में ऐड`);
+    });
+
+    document.getElementById('proofForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!currentModalOffer) return;
+      const upi = document.getElementById('proofUpi').value.trim();
+      const note = document.getElementById('proofNote').value.trim();
+      if (!upi || !note) return;
+
+      state.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        type: 'task',
+        title: currentModalOffer.title,
+        amount: Number(currentModalOffer.payout),
+        status: 'pending',
+        meta: `${upi} | ${note} | ${currentClickId}`,
+        date: 'अभी'
+      });
+      document.getElementById('tgPreviewBox').textContent = formatTgAlert('New Proof Submitted', [
+        ['Offer', currentModalOffer.title],
+        ['UPI', upi],
+        ['Click ID', currentClickId],
+        ['Note', note]
+      ]);
+      e.target.reset();
+      saveState();
+      renderAll();
+      closeModal();
+      showToast('प्रूफ़ सबमिट हो गया! एडमिन टैब में अप्रूव करें');
+    });
+
+    document.getElementById('withdrawForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const amt = Number(document.getElementById('wdAmount').value);
+      const upi = document.getElementById('wdUpi').value.trim();
+      if (amt < 50) return showToast('मिनिमम विड्रॉल ₹50 है', 'alert-circle');
+      if (amt > state.wallet.balance) return showToast('बैलेंस कम है!', 'alert-circle');
+
+      state.wallet.balance -= amt;
+      state.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        type: 'withdraw',
+        title: `UPI Withdrawal (${upi})`,
+        amount: amt,
+        status: 'pending',
+        meta: upi,
+        date: 'अभी'
+      });
+      document.getElementById('tgPreviewBox').textContent = formatTgAlert('New UPI Withdrawal Request', [
+        ['UPI ID', upi],
+        ['Amount', `₹${amt}`],
+        ['Status', 'PENDING']
+      ]);
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast('UPI विड्रॉल रिक्वेस्ट लग गई!');
+    });
+
+    document.getElementById('addOfferForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('ofTitle').value.trim();
+      const url = document.getElementById('ofUrl').value.trim();
+      const payout = Number(document.getElementById('ofPayout').value);
+      const category = document.getElementById('ofCategory').value;
+      const mode = document.getElementById('ofMode').value;
+      const time = document.getElementById('ofTime').value.trim() || '2 मिनट';
+      const stepsRaw = document.getElementById('ofSteps').value.trim();
+      const steps = stepsRaw
+        ? stepsRaw.split('\n').map(s => s.trim()).filter(Boolean)
+        : ['लिंक ओपन करके टास्क पूरा करें', 'प्रूफ़ सबमिट करें या पोस्टबैक का इंतज़ार करें'];
+
+      state.offers.unshift({
+        id: 'of-' + Date.now(),
+        title, url, payout, category, mode, time, active: true, steps
+      });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast('नया कैंपेन लाइव हो गया!');
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      state.settings.brand = document.getElementById('setBrand').value.trim() || 'Gujratii Loot Hub';
+      state.settings.refBonus = Math.max(0, Number(document.getElementById('setRefBonus').value) || 0);
+      state.settings.botToken = document.getElementById('setBotToken').value.trim();
+      state.settings.chatId = document.getElementById('setChatId').value.trim();
+      saveState();
+      renderAll();
+      showToast('सेटिंग सेव हो गई!');
+    });
+
+    document.getElementById('testTgBtn').addEventListener('click', () => {
+      document.getElementById('tgPreviewBox').textContent = formatTgAlert('Test Alert — Bot Connected', [
+        ['Brand', state.settings.brand],
+        ['Chat ID', state.settings.chatId || 'Not Set'],
+        ['Active Offers', state.offers.filter(o => o.active).length]
+      ]);
+      showToast('Telegram HTML अलर्ट प्रीव्यू तैयार!');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const jsonStr = JSON.stringify({ offers: state.offers, settings: state.settings }, null, 2);
+      copyText(jsonStr, 'JSON डेटा क्लिपबोर्ड में कॉपी हो गया!');
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      showToast('डेमो डेटा रीसेट हो गया');
+    });
+
+    // Init
+    switchTab('offers');
+    switchAdminTab('campaigns');
+  </script>
+</body>
+</html>
